@@ -1,16 +1,56 @@
-# React + Vite
+# Encuesta de la clase
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Laboratorio 1 de Programación Integrativa de Componentes Web (Unidad 2: React).
 
-Currently, two official plugins are available:
+Interfaz de la Encuesta de la clase con sus tres pantallas: registro, preguntas y administración. Está hecha con componentes de React, props y `children`. Todavía no tiene estado, así que los formularios se ven pero no guardan nada.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Autor:** Israel Segovia
 
-## React Compiler
+## Cómo ejecutarlo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Necesitas Node.js 22 LTS o más reciente (se probó con Node v24.22.0) y npm.
 
-## Expanding the Oxlint configuration
+```bash
+git clone https://github.com/ISRAELSY711/encuesta.git
+cd encuesta
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Luego abre en el navegador la dirección que muestra la terminal, normalmente http://localhost:5173/.
+
+## Estructura
+
+```
+src/
+  components/
+    AdminQuestionForm.jsx
+    ChoiceOption.jsx
+    Footer.jsx
+    Header.jsx
+    Panel.jsx
+    QuestionCard.jsx
+    RegisterForm.jsx
+    TextAnswer.jsx
+  data/
+    questions.js
+  App.jsx
+  index.css
+  main.jsx
+```
+
+## Componentes
+
+| Componente | Recibe | Qué muestra |
+| --- | --- | --- |
+| Header · Footer | — | Título de la app y pie |
+| Panel | id, title, children | Una `<section>` con su `<h2>` |
+| RegisterForm | — | Nombre, correo y carrera, con label + htmlFor |
+| QuestionCard | question, number, total, children | `<fieldset>` con `<legend>` y «Pregunta 1 de 3» |
+| ChoiceOption | questionId, option | Un radio con su texto |
+| TextAnswer | questionId | Un `<textarea>` con nombre accesible |
+| AdminQuestionForm | — | Texto, tipo, opciones, obligatoria y «Agregar pregunta» |
+
+## Declaración de uso de IA
+
+Usé Claude (Anthropic) como asistente para generar una pequeña parte del código y de este README. Revisé y probé el resultado en el navegador antes de entregarlo.
