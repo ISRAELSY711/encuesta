@@ -1,5 +1,4 @@
-// Formulario para crear una pregunta. Todavía no guarda nada:
-// los eventos y el estado llegan en el Laboratorio 2.
+// Formulario para crear una pregunta.
 const AdminQuestionForm = () => (
   <form className="admin-question-form">
     <label htmlFor="admin-question-text">Texto de la pregunta</label>
